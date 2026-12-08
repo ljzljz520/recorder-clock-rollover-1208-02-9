@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>双记录笔时钟回绕对照工具</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>双记录笔时钟回绕对照工具</h1>
+      <div class="toolbar">
+        <button id="load-btn" type="button">载入双笔记录</button>
+        <label class="delay">
+          分批交付延迟
+          <input id="delivery-delay" type="number" min="0" max="2000" step="50" value="0" />
+          ms/片
+        </label>
+        <span class="pager">
+          笔号翻页：
+          <button id="pen0-btn" type="button" disabled>笔 0</button>
+          <button id="pen1-btn" type="button" disabled>笔 1</button>
+          <button id="overlay-btn" type="button" class="active" disabled>叠图</button>
+        </span>
+        <span class="nav">
+          <button id="prev-mark" type="button" disabled>上一标记</button>
+          <button id="next-mark" type="button" disabled>下一标记</button>
+          <button id="prev-wrap" type="button" disabled>上一回绕</button>
+          <button id="next-wrap" type="button" disabled>下一回绕</button>
+          <button id="reset-view" type="button" disabled>全带</button>
+        </span>
+      </div>
+    </header>
+
+    <section id="delivery" class="panel hidden">
+      <h2>分批交付</h2>
+      <div id="delivery-rows"></div>
+    </section>
+
+    <main>
+      <div class="canvas-wrap">
+        <canvas id="plot" width="1280" height="420"></canvas>
+        <div id="canvas-hint" class="hint">载入后显示；滚轮缩放、拖拽平移，单击选取实测点，单击外部标记设为量测端点</div>
+      </div>
+
+      <div class="side">
+        <section class="panel">
+          <h2>实测点</h2>
+          <div id="point-info">尚未点选</div>
+          <div id="click-latency" class="metric">点击响应：—</div>
+        </section>
+
+        <section class="panel">
+          <h2>间隔量测（两个外部标记）</h2>
+          <div id="measure-a">端点 A：未选择</div>
+          <div id="measure-b">端点 B：未选择</div>
+          <div id="measure-result">—</div>
+          <button id="clear-measure" type="button" disabled>清除量测</button>
+        </section>
+
+        <section class="panel">
+          <h2>外部时钟标记（8 处）</h2>
+          <table id="marks-table">
+            <thead>
+              <tr><th>笔</th><th>标记号</th><th>事件序号</th><th>外部时钟(ms)</th><th>原始计数</th><th>操作</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </section>
+      </div>
+    </main>
+
+    <section class="panel" id="perf-panel">
+      <h2>双核读取性能</h2>
+      <div id="perf-body">尚未载入</div>
+    </section>
+
+    <section class="panel" id="validation-panel">
+      <h2>底带一致性校验</h2>
+      <ul id="validation-list"><li>尚未载入</li></ul>
+    </section>
+
+    <script type="module" src="./app.mjs"></script>
+  </body>
+</html>

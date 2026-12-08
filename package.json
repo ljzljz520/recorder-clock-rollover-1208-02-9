@@ -1,0 +1,14 @@
+{
+  "name": "dual-pen-wrap-comparator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "双记录笔时钟回绕对照工具",
+  "scripts": {
+    "generate": "node tools/generate-data.mjs",
+    "validate": "node tools/validate.mjs",
+    "bench": "node tools/benchmark.mjs",
+    "serve": "node tools/serve.mjs",
+    "all": "npm run generate && npm run validate && npm run bench"
+  }
+}
