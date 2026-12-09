@@ -103,3 +103,72 @@ td button { padding: 2px 8px; font-size: 12px; }
 
 #measure-result { font-variant-numeric: tabular-nums; margin: 6px 0; }
 #point-info { font-variant-numeric: tabular-nums; }
+
+/* ---- clip sheet --------------------------------------------------------- */
+
+#sheet-body {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 16px;
+}
+
+#impact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.impact-row.selected .impact-pick { border-color: var(--accent); background: #202a3c; }
+
+.impact-pick {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 68px 92px 46px 46px;
+  gap: 6px;
+  align-items: center;
+  padding: 5px 8px;
+  font-size: 12px;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.impact-pick .impact-time { color: var(--muted); }
+.impact-pick .impact-state { text-align: right; }
+.impact-pick .ready { color: var(--good); }
+.impact-pick .cold { color: var(--muted); }
+.impact-pick .shot-blank { color: var(--muted); }
+.impact-pick .shot-value { color: var(--accent); }
+
+.sheet-summary { font-size: 12px; margin-bottom: 8px; }
+.sheet-summary h3 { margin: 0 0 4px; font-size: 12px; color: var(--muted); }
+.sheet-summary ul { margin: 0; padding-left: 16px; }
+.sheet-summary li.ok::marker { color: var(--good); }
+.sheet-summary li.fail::marker { color: var(--bad); }
+.sheet-summary li.fail { color: var(--bad); }
+
+.cam-block { margin-bottom: 14px; }
+.cam-title { font-size: 12px; margin-bottom: 4px; display: flex; gap: 8px; align-items: center; }
+.cam-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+
+.filmstrip { overflow-x: auto; padding-bottom: 2px; }
+.filmstrip canvas { width: auto; border: 1px solid var(--line); border-radius: 4px; background: #0c1118; }
+
+.clip-meta, .clip-meta b { font-size: 11px; color: var(--muted); margin-top: 4px; }
+.clip-meta b { color: var(--text); }
+
+#clip-verify { margin-top: 8px; }
+#clip-verify h3 { margin: 0 0 6px; font-size: 13px; font-weight: 600; }
+#clip-verify ul { margin: 0; padding-left: 18px; font-size: 12px; }
+#clip-verify li.ok::marker { color: var(--good); }
+#clip-verify li.fail::marker { color: var(--bad); }
+#clip-verify li.fail { color: var(--bad); }
+
+.shot-blank { color: var(--muted); border-bottom: 1px dashed var(--muted); }
+.shot-value { color: var(--accent); }
+.muted { color: var(--muted); }
+

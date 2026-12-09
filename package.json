@@ -7,8 +7,9 @@
   "scripts": {
     "generate": "node tools/generate-data.mjs",
     "validate": "node tools/validate.mjs",
+    "validate:camera": "node tools/validate-camera.mjs",
     "bench": "node tools/benchmark.mjs",
     "serve": "node tools/serve.mjs",
-    "all": "npm run generate && npm run validate && npm run bench"
+    "all": "npm run generate && npm run validate && npm run validate:camera && npm run bench"
   }
 }

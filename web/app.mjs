@@ -1,4 +1,5 @@
 import { nearestIndexAtTick } from './unwrap.mjs';
+import { initSheet, selectImpactAtTime } from './sheet-view.mjs';
 
 const PEN_COLORS = ['#4fc3f7', '#ffb74d'];
 const PLOT_PAD = { left: 72, right: 18, top: 18, bottom: 40 };
@@ -338,6 +339,13 @@ canvas.addEventListener('click', (event) => {
       setMeasureEndpoint('b', result.marker);
     }
   }
+
+  // A click that is not on an external mark scrubs the pen trace; snap the
+  // clip sheet to the nearest impact so both views show the same event.
+  if (!result.marker && result.picked.length > 0) {
+    const wallMs = result.picked[0].index;
+    selectImpactAtTime(wallMs);
+  }
 });
 
 $('clear-measure').addEventListener('click', () => {
@@ -560,7 +568,9 @@ async function loadRecording() {
   $('validation-list').innerHTML = '<li>等待分批数据…</li>';
 
   const manifest = await (await fetch('/data/manifest.json')).json();
+  const cameraManifest = await (await fetch('/data/cameras.json')).json();
   state.manifest = manifest;
+  state.cameraManifest = cameraManifest;
   state.progress = { 0: 0, 1: 0 };
   state.view = { startIndex: 0, endIndex: manifest.eventsPerPen - 1 };
   renderDeliveryProgress();
@@ -606,6 +616,7 @@ async function loadRecording() {
   renderMarksTable();
   renderPerf(loadStart, results);
   runValidation();
+  await initSheet(state.cameraManifest);
 
   for (const id of ['pen0-btn', 'pen1-btn', 'overlay-btn', 'prev-mark', 'next-mark', 'prev-wrap', 'next-wrap', 'reset-view']) {
     $(id).disabled = false;

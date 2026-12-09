@@ -40,7 +40,7 @@
     <main>
       <div class="canvas-wrap">
         <canvas id="plot" width="1280" height="420"></canvas>
-        <div id="canvas-hint" class="hint">载入后显示；滚轮缩放、拖拽平移，单击选取实测点，单击外部标记设为量测端点</div>
+        <div id="canvas-hint" class="hint">载入后显示；滚轮缩放、拖拽平移，单击选取实测点，单击外部标记设为量测端点，单击撞击附近打开剪片单</div>
       </div>
 
       <div class="side">
@@ -69,6 +69,21 @@
         </section>
       </div>
     </main>
+
+    <section class="panel hidden" id="sheet-panel">
+      <h2>高速摄影剪片单（26 次撞击 · 双机 × 撞前20ms / 撞后20ms）</h2>
+      <div id="sheet-body">
+        <div id="impact-list-wrap">
+          <div id="sheet-summary" class="sheet-summary"></div>
+          <div id="impact-list"></div>
+        </div>
+        <div id="clip-detail-wrap">
+          <div id="clip-timing" class="metric">尚未领取片段</div>
+          <div id="clip-detail"></div>
+          <div id="clip-verify"></div>
+        </div>
+      </div>
+    </section>
 
     <section class="panel" id="perf-panel">
       <h2>双核读取性能</h2>
